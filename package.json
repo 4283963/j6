@@ -1,0 +1,71 @@
+{
+  "name": "ble-firmware-flasher",
+  "version": "1.0.0",
+  "description": "Bluetooth LE firmware flashing tool for hardware team",
+  "main": "dist-electron/main/index.js",
+  "author": "Hardware Team",
+  "license": "MIT",
+  "private": true,
+  "keywords": [
+    "electron",
+    "react",
+    "typescript",
+    "ble",
+    "firmware",
+    "xmodem"
+  ],
+  "scripts": {
+    "rebuild": "node scripts/rebuild.js",
+    "postinstall": "node scripts/rebuild.js",
+    "dev": "node scripts/rebuild.js && vite",
+    "build": "node scripts/rebuild.js && tsc -p tsconfig.json && vite build && electron-builder",
+    "preview": "vite preview",
+    "lint": "eslint . --ext .ts,.tsx --fix"
+  },
+  "dependencies": {
+    "@abandonware/noble": "^1.9.2-25",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "xterm": "^5.3.0",
+    "xterm-addon-fit": "^0.8.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3",
+    "electron-rebuild": "^3.2.9",
+    "typescript": "^5.4.5",
+    "vite": "^5.3.1",
+    "vite-plugin-electron": "^0.28.7",
+    "vite-plugin-electron-renderer": "^0.14.5"
+  },
+  "build": {
+    "appId": "com.hardware.bleflasher",
+    "productName": "BLE Firmware Flasher",
+    "directories": {
+      "output": "release/${version}"
+    },
+    "files": [
+      "dist",
+      "dist-electron"
+    ],
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "category": "public.app-category.developer-tools"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ]
+    }
+  }
+}
